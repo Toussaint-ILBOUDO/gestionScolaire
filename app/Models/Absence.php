@@ -28,9 +28,9 @@ class Absence extends Model
         'periode_scolaire_id',
         'inscription_id',
         'date_absence',
-        'justifiee',
+        'est_justifiee',
         'motif',
-        'duree',
+        'nombre_heures',
     ];
 
     /**
@@ -42,8 +42,8 @@ class Absence extends Model
     {
         return [
             'date_absence' => 'date',
-            'justifiee' => 'boolean',
-            'duree' => 'decimal:2',
+            'est_justifiee' => 'boolean',
+            'nombre_heures' => 'decimal:2',
         ];
     }
 

@@ -29,9 +29,10 @@ class Note extends Model
         'classe_id',
         'evaluation_id',
         'inscription_id',
-        'saisi_par',
-        'valeur',
+        'valeur_note',
+        'statut_presence',
         'appreciation',
+        'saisi_par_user_id',
     ];
 
     /**
@@ -42,7 +43,7 @@ class Note extends Model
     protected function casts(): array
     {
         return [
-            'valeur' => 'decimal:2',
+            'valeur_note' => 'decimal:3',
         ];
     }
 
@@ -93,6 +94,6 @@ class Note extends Model
      */
     public function saisiPar(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'saisi_par');
+        return $this->belongsTo(User::class, 'saisi_par_user_id');
     }
 }

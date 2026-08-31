@@ -29,13 +29,12 @@ class Evaluation extends Model
         'periode_scolaire_id',
         'classe_id',
         'matiere_classe_id',
-        'cree_par',
+        'type_evaluation',
         'titre',
-        'description',
-        'type',
+        'note_maximale',
         'date_evaluation',
-        'coefficient',
-        'note_max',
+        'statut_evaluation',
+        'cree_par_user_id',
     ];
 
     /**
@@ -47,9 +46,30 @@ class Evaluation extends Model
     {
         return [
             'date_evaluation' => 'date',
-            'coefficient' => 'decimal:2',
-            'note_max' => 'decimal:2',
+            'note_maximale' => 'decimal:3',
         ];
+    }
+
+    public const TYPE_DEVOIR_1 = 'DEVOIR_1';
+
+    public const TYPE_DEVOIR_2 = 'DEVOIR_2';
+
+    public const TYPE_COMPOSITION = 'COMPOSITION';
+
+    public const STATUT_BROUILLON = 'BROUILLON';
+
+    public const STATUT_OUVERTE = 'OUVERTE';
+
+    public const STATUT_FERMEE = 'FERMEE';
+
+    /**
+     * Liste des types d'évaluation autorisés.
+     *
+     * @return list<string>
+     */
+    public static function types(): array
+    {
+        return [self::TYPE_DEVOIR_1, self::TYPE_DEVOIR_2, self::TYPE_COMPOSITION];
     }
 
     /**
@@ -99,7 +119,7 @@ class Evaluation extends Model
      */
     public function creePar(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'cree_par');
+        return $this->belongsTo(User::class, 'cree_par_user_id');
     }
 
     /**

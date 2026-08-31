@@ -27,9 +27,14 @@ class Configuration extends Model
         'annee_scolaire_id',
         'cle',
         'valeur',
-        'description',
-        'type',
+        'type_valeur',
     ];
+
+    public const CLE_COEF_DEVOIR = 'coef_devoir';
+
+    public const CLE_COEF_COMPOSITION = 'coef_composition';
+
+    public const CLE_VALEUR_POINT_ABSENCE = 'valeur_point_absence';
 
     /**
      * Relation : cette configuration appartient à une année scolaire (nullable).

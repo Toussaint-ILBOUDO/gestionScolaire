@@ -39,28 +39,32 @@ class ConfigurationResource extends Resource
                         ->searchable()
                         ->preload()
                         ->nullable(),
-                    Forms\Components\TextInput::make('cle')
+                    Forms\Components\Select::make('cle')
                         ->label('Clé')
-                        ->required()
-                        ->maxLength(100)
-                        ->placeholder('barre_passage_defaut'),
-                    Forms\Components\TextInput::make('type')
-                        ->label('Type')
                         ->options([
-                            'string' => 'Texte',
-                            'integer' => 'Entier',
-                            'boolean' => 'Booléen',
-                            'json' => 'JSON',
+                            'coef_devoir' => 'Coéfficient devoirs (coef_devoir)',
+                            'coef_composition' => 'Coéfficient composition (coef_composition)',
+                            'valeur_point_absence' => 'Valeur point absence (valeur_point_absence)',
                         ])
+                        ->required()
+                        ->native(false)
+                        ->placeholder('Choisir une clé ou saisir librement'),
+                    Forms\Components\Select::make('type_valeur')
+                        ->label('Type de valeur')
+                        ->options([
+                            'STRING' => 'Texte',
+                            'INTEGER' => 'Entier',
+                            'FLOAT' => 'Décimal',
+                            'BOOLEAN' => 'Booléen',
+                            'JSON' => 'JSON',
+                        ])
+                        ->default('FLOAT')
                         ->required()
                         ->native(false),
                     Forms\Components\TextInput::make('valeur')
                         ->label('Valeur')
                         ->required()
                         ->maxLength(255),
-                    Forms\Components\Textarea::make('description')
-                        ->label('Description')
-                        ->rows(2),
                 ])->columns(2),
         ]);
     }
@@ -79,12 +83,9 @@ class ConfigurationResource extends Resource
                 Tables\Columns\TextColumn::make('valeur')
                     ->label('Valeur')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('type')
+                Tables\Columns\TextColumn::make('type_valeur')
                     ->label('Type')
                     ->badge(),
-                Tables\Columns\TextColumn::make('description')
-                    ->label('Description')
-                    ->limit(50),
             ])
             ->actions([
                 Actions\EditAction::make(),
